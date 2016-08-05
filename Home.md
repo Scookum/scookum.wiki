@@ -12,7 +12,7 @@ This project has just started, so the specifications in this wiki have no implem
 (Please notice I mentioned avobe)
 
  ````
- npm install Skookum
+ npm install Scookum
  ````
 
 ## Set up your monitoring scheme
