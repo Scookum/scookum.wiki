@@ -1,26 +1,33 @@
-# What is this?
-Monitoring jobs are the center of Scookum system.
-Knowing how monitoring jobs are expressed is most important to understand what kind of system the Scookum is.
+## What is this?
+In general, the system monitoring task is divided into 4 parts.  
 
-The status of this document is DRAFT, so this may vary frequently.
+1. Retrieve statistics data from target object.
+2. Store retrieved data into database system.
+3. Display timeline chart from stored data.
+4. Compare stored data with threshold value then alert if the stored value reached to the threshold.
 
-# Overview
-Scookum jobs are expressed in two kind of text files, 
+Monitoring jobs are used to define these things.  
+So, knowing how monitoring jobs are expressed is most important to understand what kind of system the Scookum is.  
+
+The status of this document is DRAFT, so this may vary frequently.  
+
+## Overview
+Scookum jobs can be formed in two kind of text files,   
 
 1. Node module scripts written in JavaScript.
 2. Job definition written in Yaml.
 
-and directory, which is,
+and a file system directory, which is,  
 
 1. Node module directory, means the directory which contains valid 'package.json' file.
 
-The Scookum system reads such jobs like above, then execute them by attaching "Execution context" which holds the information about target system  .
+The Scookum system reads such jobs like above, then execute them by attaching "Execution context" which holds the information about target system.  
 
-Additionally, jobs can be bundled in "Job group" form.
+Additionally, jobs can be bundled in "Job group" form.  
 
-Whichever forms the jobs written in, job definition have to have defined several "Job definition keys", such as "target", "query"(optional), "command"(optional), and so on.
+Whichever forms the jobs written in, job definition have to have defined several "Job definition keys", such as "target", "query"(optional), "command"(optional), and so on.  
 
-For example, a job is written in Yaml like,
+For example, a job is written in Yaml like,  
 
 ````
 query: |
@@ -32,14 +39,68 @@ filter:
   CPU_TIME: CPU_TIME
 ````
 
-# Job definition keys
-
+## Job definition keys
+### General
 | key | description |
 |---|---|---|
+| name | |
 | target | |
+| abstract | |
+
+### Data Retrieval
+| key | description |
+|---|---|---|
 | file | |
 | command | |
 | query | |
 | filter | |
-| abstract | |
 
+### Storing
+| key | description |
+|---|---|---|
+
+### Presentation of Data
+| key | description |
+|---|---|---|
+
+### Alert system
+| key | description |
+|---|---|---|
+
+
+## Mix-in
+Because there is no need to 1 - 1 tied cardinality relationship  with monitoring task parts,(for example, A "Data Retrieval" part may retrieves 3 monitoring item at once, then these items may trigger 3 different type of alerts) it thought to be convenient if the monitoring jobs can have "Mix-in" mechanism.  
+For example, A job which defines a data retrieval like: 
+
+#### vm_cpu.job.yml
+````
+name: vm_cpu
+command: vmstat
+````
+
+#### vm_cpu+vm_alert.job.yml
+````
+name: vm_cpu+vm_alert
+filter: 
+  - free
+alert: 
+  - 
+    cond: free < {{minFree}}
+    to: mailtag1
+    template: Free memory lower than threshold({{minFree}})
+````
+
+#### vm_cpu+cpu_alert.job.yml
+````
+name: vm_cpu+cpu_alert
+filter: 
+  - us
+  - sy
+  - id
+alert: 
+  - 
+    cond: id < {{minIdle}}
+    to: mailtag1
+    template: Idle time lower than threshold({{minIdle}})
+
+````
