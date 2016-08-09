@@ -75,7 +75,31 @@ For example, A job which defines a data retrieval like:
 #### vm_cpu.job.yml
 ````
 name: vm_cpu
-command: vmstat
+command: vmstat {{MONITORINTERVAL}}
+syntax:
+  - 
+    header1: [ \t]*[A-Za-z].*\-$
+    header2: [ \t]*[A-Za-z].*[A-Za-z]$
+    data: r b swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st
+    iv: [0-9]+
+    r: iv
+    b: iv
+    swpd: iv
+    free: iv
+    buff: iv
+    cache: iv
+    si: iv
+    so: iv
+    bi: iv
+    bo: iv
+    in: iv
+    cs: iv
+    us: iv
+    sy: iv
+    id: iv
+    wa: iv
+    st: iv
+
 ````
 
 #### vm_cpu+vm_alert.job.yml
@@ -101,6 +125,6 @@ alert:
   - 
     cond: id < {{minIdle}}
     to: mailtag1
-    template: Idle time lower than threshold({{minIdle}})
+    template: Idle time lower than threshold({{minIdle}})%
 
 ````
