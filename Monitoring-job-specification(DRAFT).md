@@ -78,9 +78,13 @@ name: vm_cpu
 command: vmstat {{MONITORINTERVAL}}
 syntax:
   - 
-    header1: [ \t]*[A-Za-z].*\-$
-    header2: [ \t]*[A-Za-z].*[A-Za-z]$
-    data: r b swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st
+    vmstat:
+      - header1 header2 data
+      - vmstat data
+      - vmstat header1 header2 data
+    header1: [ \t]*[A-Za-z].*\-'\n'
+    header2: [ \t]*[A-Za-z].*[A-Za-z]'\n'
+    data: r b swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st '\n'
     iv: [0-9]+
     r: iv
     b: iv
