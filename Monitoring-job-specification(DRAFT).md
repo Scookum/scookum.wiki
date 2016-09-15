@@ -79,30 +79,30 @@ command: vmstat {{MONITORINTERVAL}}
 syntax:
   - 
     vmstat:
-      - header1 header2 data
+      - HEADER1 HEADER2 data
       - vmstat data
       - vmstat header1 header2 data
-    header1: [ \t]*[A-Za-z].*\-'\n'
-    header2: [ \t]*[A-Za-z].*[A-Za-z]'\n'
+    HEADER1: [ \t]*[A-Za-z].*\-'\n'
+    HEADER2: [ \t]*[A-Za-z].*[A-Za-z]'\n'
     data: r b swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st '\n'
-    iv: [0-9]+
-    r: iv
-    b: iv
-    swpd: iv
-    free: iv
-    buff: iv
-    cache: iv
-    si: iv
-    so: iv
-    bi: iv
-    bo: iv
-    in: iv
-    cs: iv
-    us: iv
-    sy: iv
-    id: iv
-    wa: iv
-    st: iv
+    IV: [0-9]+
+    r: IV
+    b: IV
+    swpd: IV
+    free: IV
+    buff: IV
+    cache: IV
+    si: IV
+    so: IV
+    bi: IV
+    bo: IV
+    in: IV
+    cs: IV
+    us: IV
+    sy: IV
+    id: IV
+    wa: IV
+    st: IV
 
 ````
 
