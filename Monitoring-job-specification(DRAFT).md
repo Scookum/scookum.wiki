@@ -142,6 +142,9 @@ alert:
   - 
     cond: id < {{minIdle}}
     to: mailtag1
-    template: Idle time lower than threshold({{minIdle}})%
+    template: |+
+      Subject: CPU alert from Scookum
+      
+      Idle time lower than threshold({{minIdle}})%
 
 ````
