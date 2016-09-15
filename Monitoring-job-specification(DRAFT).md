@@ -69,7 +69,7 @@ filter:
 
 
 ## Mix-in
-Because there is no need to 1 - 1 tied cardinality relationship  with monitoring task parts,(for example, A "Data Retrieval" part may retrieves 3 monitoring item at once, then these items may trigger 3 different type of alerts) it thought to be convenient if the monitoring jobs can have "Mix-in" mechanism.  
+Because there is no need to 1 - 1 tied cardinality relationship  between monitoring task parts,(for example, A "Data Retrieval" part may retrieves 3 monitoring item at once, then these items may trigger 3 different type of alerts) it thought to be convenient if the monitoring jobs can have "Mix-in" mechanism.  
 For example, A job which defines a data retrieval like: 
 
 #### vm_cpu.job.yml
