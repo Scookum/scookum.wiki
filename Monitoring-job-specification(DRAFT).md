@@ -30,6 +30,9 @@ Whichever forms the jobs written in, job definition have to have defined several
 For example, a job is written in Yaml like,  
 
 ````
+# test.job.yml
+# get client statistics from MariaDB
+#
 query: |
   select * information_schema.CLIENT_STATISTICS                                                                   
 
@@ -74,6 +77,10 @@ For example, A job which defines a data retrieval like:
 
 #### vm_cpu.job.yml
 ````
+# vm_cpu.job.yml
+# Just for fetching statistics (vm stat) data.
+# Invoke vmstat command and parse its output to send meaningful structure.
+#
 name: vm_cpu
 command: vmstat {{MONITORINTERVAL}}
 syntax:
@@ -108,6 +115,9 @@ syntax:
 
 #### vm_cpu+vm_alert.job.yml
 ````
+# vm_cpu+vm_alert.job.yml
+# Behaves as mixin module for 'vm_cpu.job'
+# Triggers alert if 'free' size get lower than the value defined in configurations(located at somewhere else).
 name: vm_cpu+vm_alert
 filter: 
   - free
@@ -120,6 +130,9 @@ alert:
 
 #### vm_cpu+cpu_alert.job.yml
 ````
+# vm_cpu+cpu_alert.job.yml
+# Behaves as mixin module for 'vm_cpu.job'
+# Triggers alert if 'idle' value get lower than the value defined in configurations(located at somewhere else).
 name: vm_cpu+cpu_alert
 filter: 
   - us
