@@ -57,10 +57,12 @@ filter:
 | command | |
 | query | |
 | filter | |
+| syntax | |
 
 ### Storing
 | key | description |
 |---|---|---|
+
 
 ### Presentation of Data
 | key | description |
@@ -70,6 +72,28 @@ filter:
 | key | description |
 |---|---|---|
 
+
+## Sample jobs
+
+````
+# monitors tcp packets and picks up the 'DHCP host name packet'
+command: tcpdump -i {{NETWORKDEVICE}} -n port 67 and port 68 -v -l
+syntax: 
+  -
+    dhcphost: 
+      - dhcpmessageopts request_ip your_ip client_ether hostname
+    dhcpmessageopts: DHCPMESSAGEHEAD ':' dhcpmessageopt_value '\n'
+    reuqest_ip: REQUESTIPHEAD ':' request_ip_value '\n'
+    your_ip: YOURIPHEAD ':' your_ip__value '\n'
+    client_ether: CLIENTETHERHEAD ':' client_ether_value '\n'
+    hostname: HOSTNAMEHEAD ':' hostname_value '\n'
+    dhcpmessageopt_value: OPTLIST
+    request_ip_value: IPVALUE
+    your_ip_value: IPVALUE
+    client_ether_value: ETHERVALUE
+    hostname_value: HOSTNAMEVALUE
+    
+````
 
 ## Mix-in
 Because there is no need to 1 - 1 tied cardinality relationship  between monitoring task parts,(for example, A "Data Retrieval" part may retrieves 3 monitoring item at once, then these items may trigger 3 different type of alerts) it thought to be convenient if the monitoring jobs can have "Mix-in" mechanism.  
