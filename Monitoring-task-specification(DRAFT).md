@@ -1,4 +1,6 @@
 ## What is this?
+The description os TASKDEF.
+
 In general, the system monitoring task is divided into 4 parts.  
 
 1. Retrieve statistics data from target object.
@@ -6,13 +8,15 @@ In general, the system monitoring task is divided into 4 parts.
 3. Display timeline chart from stored data.
 4. Compare stored data with threshold value then alert if the stored value reached to the threshold.
 
-Monitoring jobs are used to define these things.  
-So, knowing how monitoring jobs are expressed is most important to understand what kind of system the Scookum is.  
+In Scookum system, The Monitoring Task is used to define these things.  
+So, knowing how The Monitoring Task are expressed is most important thing to understand what kind of system the Scookum is.  
+
+The Scookum Task which is written in suitable syntax is called TASKDEF.  
 
 The status of this document is DRAFT, so this may vary frequently.  
 
 ## Overview
-Scookum jobs can be formed in two kind of text files,   
+TASKDEF can be formed in two kind of text files,   
 
 1. Node module scripts written in JavaScript.
 2. Job definition written in Yaml.
@@ -21,13 +25,14 @@ and a file system directory, which is,
 
 1. Node module directory, means the directory which contains valid 'package.json' file.
 
-The Scookum system reads such jobs like above, then execute them by attaching "Execution context" which holds the information about target system.  
+The Scookum system reads such TASKDEF in, then execute them by attaching "Execution context" which holds the information about target system.  
 
-Additionally, jobs can be bundled in "Job group" form.  
+Additionally, TASKDEF can be bundled in "Task Group" form.  
 
-Whichever forms the jobs written in, job definition have to have defined several "Job definition keys", such as "target", "query"(optional), "command"(optional), and so on.  
+Whichever forms the TASKDEF written in, the task definition have to have defined several "TASKDEF keys", such as "target", "query"(optional), "command"(optional), and so on.  
+(The list of TASKDEF keys are showed in later part.)  
 
-For example, a job is written in Yaml like,  
+For example, a TASKDEF in Yaml would be look like,  
 
 ````
 # test.job.yml
@@ -42,13 +47,14 @@ filter:
   CPU_TIME: CPU_TIME
 ````
 
-## Job definition keys
+## TASKDEF keys
 ### General
 | key | description |
 |---|---|---|
 | name | |
 | target | |
 | abstract | |
+| resident | if true, task will be invoked once then stay resident, otherwise, the task will be invoked by scheduler. |
 
 ### Data Retrieval
 | key | description |
@@ -73,10 +79,14 @@ filter:
 |---|---|---|
 
 
-## Sample jobs
+## TASKDEF Samples
 
 ````
 # monitors tcp packets and picks up the 'DHCP host name packet'
+# 1. invoke tcpdump command
+# 2. wait for output from tcpdump command, then parse it
+#
+resident: true
 command: tcpdump -i {{NETWORKDEVICE}} -n port 67 and port 68 -v -l
 syntax: 
   -
@@ -106,6 +116,7 @@ For example, A job which defines a data retrieval like:
 # Invoke vmstat command and parse its output to send meaningful structure.
 #
 name: vm_cpu
+resident: true
 command: vmstat {{MONITORINTERVAL}}
 syntax:
   - 
