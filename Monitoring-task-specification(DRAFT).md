@@ -18,12 +18,12 @@ The status of this document is DRAFT, so this may vary frequently.
 ## Overview
 TASKDEF can be formed in two kind of text files,   
 
-1. Node module scripts written in JavaScript.
-2. Job definition written in Yaml.
+1. Nodejs module scripts written in JavaScript.
+2. Task definition written in Yaml.
 
 and a file system directory, which is,  
 
-1. Node module directory, means the directory which contains valid 'package.json' file.
+1. Nodejs module directory, means the directory which contains valid 'package.json' file.
 
 The Scookum system reads such TASKDEF in, then execute them by attaching "Execution context" which holds the information about target system.  
 
@@ -32,7 +32,7 @@ Additionally, TASKDEF can be bundled in "Task Group" form.
 Whichever forms the TASKDEF written in, the task definition have to have defined several "TASKDEF keys", such as "target", "query"(optional), "command"(optional), and so on.  
 (The list of TASKDEF keys are showed in later part.)  
 
-For example, a TASKDEF in Yaml would be look like,  
+For example, a TASKDEF in Yaml would be looks alike,  
 
 ````
 # test.job.yml
