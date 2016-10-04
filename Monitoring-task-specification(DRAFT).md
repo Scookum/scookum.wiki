@@ -1,5 +1,5 @@
 ## What is this?
-The description os TASKDEF.
+The description of TASKDEF.
 
 In general, the system monitoring task is divided into 4 parts.  
 
